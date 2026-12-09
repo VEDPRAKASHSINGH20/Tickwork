@@ -1,0 +1,56 @@
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dial-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 6ch;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dial-label strong {
+  font: 900 18px var(--font-readout);
+}
+
+.dial-knob {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  background: var(--key);
+  box-shadow: 0 5px 0 var(--key-shadow);
+}
+
+.dial-knob:focus-within {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.dial-pointer {
+  position: absolute;
+  left: 31px;
+  top: 6px;
+  width: 6px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--key-ink);
+  transform-origin: 3px 28px;
+  transition: transform 0.15s;
+}
+
+.dial-knob input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}

@@ -1,0 +1,99 @@
+.section-page {
+  display: grid;
+  gap: 24px 40px;
+  padding-block: 28px 48px;
+}
+
+.section-head h1,
+.not-found h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.section-head p {
+  margin-top: 6px;
+  color: var(--chassis-muted);
+  font-size: 1.15rem;
+}
+
+.section-instrument {
+  min-width: 0;
+}
+
+.section-instrument.deck {
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.section-plan h2 {
+  font-size: 1.4rem;
+}
+
+.section-plan p {
+  color: var(--chassis-muted);
+}
+
+.section-plan ul {
+  margin: 14px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.section-plan li {
+  padding: 9px 0;
+  border-top: 2px solid var(--chassis-deep);
+}
+
+/* Sorting: a wide desk of tall faders, notes underneath. */
+.layout-desk {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout-desk .section-instrument {
+  --fader-height: min(48vh, 420px);
+}
+
+.layout-desk .fader-row {
+  justify-content: space-around;
+}
+
+.layout-desk .section-plan ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  column-gap: 24px;
+}
+
+/* Pathfinding: the wall on the left, words in a narrow column. */
+.layout-wall {
+  grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+  grid-template-areas:
+    'wall head'
+    'wall plan';
+  grid-template-rows: auto 1fr;
+}
+
+.layout-wall .section-head { grid-area: head; }
+.layout-wall .section-instrument { grid-area: wall; }
+.layout-wall .section-plan { grid-area: plan; }
+
+/* Backtracking: the whole instrument, full width. */
+.layout-screen {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 55vh;
+  padding-top: 56px;
+}
+
+@media (max-width: 900px) {
+  .layout-wall {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'wall'
+      'plan';
+  }
+}

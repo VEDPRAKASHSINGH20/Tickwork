@@ -1,0 +1,161 @@
+.instrument-status {
+  min-height: 3em;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.instrument-counts {
+  font: 900 17px var(--font-readout);
+  -webkit-text-stroke: 0.5px currentColor;
+}
+
+.drawer-title {
+  min-height: 0;
+  margin-bottom: 14px;
+}
+
+.instrument-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Fader desk */
+.fader-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  height: var(--fader-height, 300px);
+}
+
+.fader {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 48px;
+}
+
+.fader input {
+  flex: 1;
+  width: 100%;
+  max-width: 36px;
+  margin: 0;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  /* the slot the fader slides in */
+  background: linear-gradient(var(--ink), var(--ink)) center / 6px 100% no-repeat;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.fader input::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 24px;
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.fader input::-moz-range-thumb {
+  width: 28px;
+  height: 18px;
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.fader-compare input::-webkit-slider-thumb { background: var(--amber); }
+.fader-compare input::-moz-range-thumb { background: var(--amber); }
+.fader-swap input::-webkit-slider-thumb { background: var(--orange); }
+.fader-swap input::-moz-range-thumb { background: var(--orange); }
+
+.fader span {
+  margin-top: 6px;
+  font: 900 19px var(--font-readout);
+  -webkit-text-stroke: 0.5px currentColor; /* the dot font is thin on cream */
+}
+
+@media (max-width: 420px) {
+  .fader input::-webkit-slider-thumb { width: 24px; }
+  .fader input::-moz-range-thumb { width: 18px; }
+}
+
+/* Lamp wall */
+.lamp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 6px;
+  padding: 18px;
+  background: var(--screen);
+}
+
+.lamp {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lamp-off);
+  transition: background-color 0.3s;
+}
+
+.lamp.is-seen { background: var(--amber-low); }
+.lamp.is-path { background: var(--amber); box-shadow: 0 0 0 3px var(--amber-low); }
+.lamp.is-wall { border-radius: 3px; background: #8c897c; }
+.lamp.is-start { background: #fff; }
+.lamp.is-end { background: var(--orange); box-shadow: 0 0 0 3px #fff; }
+
+/* Drawers */
+.drawer-rack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 68px;
+  padding: 0 18px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.drawer:not(.drawer-empty) { animation: slide-open 0.3s ease-out; }
+.drawer span { width: 52px; height: 9px; flex: none; background: var(--ink); }
+.drawer-refused { background: var(--orange); color: var(--orange-ink); }
+.drawer-solved { background: var(--solved); }
+
+.drawer-empty {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+@keyframes slide-open {
+  from { transform: translateX(-18px); }
+}
+
+.instrument-keys .dial {
+  margin-left: auto;
+}
+
+/* On the cream deck the knob needs its own outline. */
+.deck .dial-knob {
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 4px 0 var(--ink);
+}

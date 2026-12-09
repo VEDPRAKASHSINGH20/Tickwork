@@ -1,0 +1,57 @@
+/* The Bench. Components use these names, never raw colours.
+   chassis = the enamel casing, deck = the cream work surface,
+   screen = the dark display (it stays dark in both finishes). */
+:root {
+  --font-ui: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-readout: 'Doto Variable', ui-monospace, monospace;
+
+  --page-width: 1344px;
+  --gutter: clamp(16px, 3.4vw, 48px);
+
+  --screen: #0c1714;
+  --screen-line: #6b5222;
+  --screen-text: #f1ecdd;
+  --screen-muted: #a8b5a9;
+  --amber: #ffb43a;
+  --amber-low: #9a6a1c;
+  --alert: #ff5a36;
+  --alert-text: #ff8a68;
+  --solved: #6fe3b5;
+  --lamp-off: #2c3f37;
+
+  --orange: #ff6a13;
+  --orange-ink: #11140f;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --chassis: #1e4237;
+  --chassis-deep: #11291f;
+  --chassis-text: #f1ecdd;
+  --chassis-muted: #bccbbf;
+  --deck: #e9e4d3;
+  --ink: #16241e;
+  --ink-muted: #47554d;
+  --key: #f1ecdd;
+  --key-ink: #11291f;
+  --key-shadow: #11291f;
+  --paper: #f7f3e6;
+  --paper-alert: #a8330f;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --chassis: #d8dbca;
+  --chassis-deep: #8f9683;
+  --chassis-text: #16241e;
+  --chassis-muted: #3f4f46;
+  --deck: #f6f3e8;
+  --ink: #16241e;
+  --ink-muted: #47554d;
+  --key: #fffdf5;
+  --key-ink: #11291f;
+  --key-shadow: #767d6a;
+  --paper: #fffefa;
+  --paper-alert: #a8330f;
+}

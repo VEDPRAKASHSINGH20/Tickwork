@@ -1,0 +1,80 @@
+.header {
+  border-bottom: 2px solid var(--chassis-deep);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: 'brand nav theme';
+  align-items: center;
+  gap: 24px;
+  min-height: 70px;
+}
+
+.brand {
+  grid-area: brand;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header-nav {
+  grid-area: nav;
+  display: flex;
+  gap: 6px;
+}
+
+.header-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  background: var(--chassis-deep);
+  color: var(--key);
+}
+
+[data-theme='light'] .header-nav a:hover {
+  color: var(--ink);
+  background: var(--deck);
+}
+
+/* The current section is the key that is lit. */
+.header-nav a.active {
+  background: var(--key);
+  color: var(--key-ink);
+  box-shadow: 0 4px 0 var(--key-shadow);
+}
+
+.theme-toggle {
+  grid-area: theme;
+  width: 46px;
+  min-height: 42px;
+  padding: 0;
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand theme'
+      'nav nav';
+    gap: 8px;
+    padding-block: 8px 12px;
+  }
+
+  .header-nav a {
+    flex: 1;
+    padding: 0 6px;
+  }
+}

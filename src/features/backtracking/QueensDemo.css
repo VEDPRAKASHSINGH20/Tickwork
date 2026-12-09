@@ -1,0 +1,259 @@
+.instrument {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 24px;
+}
+
+.instrument-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.screen {
+  padding: 14px 22px 8px;
+  border: 12px solid var(--chassis-deep);
+  border-radius: 18px;
+  background: var(--screen);
+  color: var(--screen-text);
+}
+
+.screen-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--amber);
+  font: 900 19px var(--font-readout);
+  text-transform: uppercase;
+}
+
+.screen-view {
+  display: grid;
+  grid-template-columns: minmax(0, 232px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding-block: 8px;
+}
+
+/* Board */
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  width: 100%;
+  max-width: 232px;
+  margin-inline: auto;
+  border-top: 2px solid var(--screen-line);
+  border-left: 2px solid var(--screen-line);
+}
+
+.square {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-right: 2px solid var(--screen-line);
+  border-bottom: 2px solid var(--screen-line);
+}
+
+.queen {
+  width: 62%;
+  height: 62%;
+  color: var(--amber);
+  animation: drop 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.square-solved .queen { color: var(--solved); }
+.square-rejected { box-shadow: inset 0 0 0 3px var(--alert); }
+.square-attacker .queen { color: var(--alert-text); }
+
+.cross {
+  width: 54%;
+  height: 54%;
+  color: var(--alert);
+}
+
+.queen-leaving {
+  position: absolute;
+  color: var(--alert);
+  animation: lift 0.7s ease-out forwards;
+}
+
+.attack-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.attack-line line {
+  stroke: var(--alert);
+  stroke-width: 0.05;
+  stroke-dasharray: 0.12 0.1;
+}
+
+@keyframes drop {
+  from { transform: translateY(-45%) scale(1.2); opacity: 0; }
+}
+
+@keyframes lift {
+  to { transform: translateY(-60%); opacity: 0; }
+}
+
+/* Tree: wide trees scroll sideways inside the screen */
+.tree-scroll { overflow-x: auto; }
+
+.tree {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tree-row {
+  fill: var(--screen-muted);
+  font-size: 13px;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--screen-line);
+  stroke-width: 1.5;
+  transition: stroke 0.25s;
+}
+
+.edge.is-open { stroke: var(--amber); stroke-width: 4; }
+.edge.is-rejected,
+.edge.is-failed { stroke: var(--alert); stroke-width: 1.5; opacity: 0.6; }
+.edge.is-solved { stroke: var(--solved); stroke-width: 4; }
+
+.node circle {
+  fill: var(--screen);
+  stroke: var(--screen-line);
+  stroke-width: 2;
+  transition: fill 0.25s, stroke 0.25s;
+}
+
+.node text {
+  fill: var(--screen-muted);
+  font: 700 12px var(--font-ui);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.node[role='button'] { cursor: pointer; }
+.node.is-root circle,
+.node.is-open circle { fill: var(--amber); stroke: var(--amber); }
+.node.is-open text { fill: var(--screen); }
+.node.is-rejected circle,
+.node.is-failed circle { stroke: var(--alert); }
+.node.is-rejected text,
+.node.is-failed text { fill: var(--alert-text); }
+.node.is-solved circle { fill: var(--solved); stroke: var(--solved); }
+.node.is-solved text { fill: var(--screen); }
+.node.is-rejected,
+.node.is-failed { opacity: 0.6; } /* dead branches fade back */
+.node.is-active { opacity: 1; }
+.node.is-active circle { stroke: #fff; stroke-width: 3.5; }
+
+/* Message and timeline */
+.screen-message {
+  min-height: 56px;
+  color: var(--screen-muted);
+  line-height: 1.35;
+}
+
+.screen-readout {
+  color: var(--amber);
+  font: 900 21px/1.3 var(--font-readout);
+  text-transform: uppercase;
+}
+
+.tone-reject .screen-readout,
+.tone-backtrack .screen-readout { color: var(--alert-text); }
+.tone-solved .screen-readout { color: var(--solved); }
+
+.screen-timeline {
+  width: 100%;
+  margin: 4px 0 0;
+  accent-color: var(--amber);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+/* Printout */
+.printout {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.printout h2 {
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--ink);
+  font-size: 20px;
+}
+
+/* The list is positioned so a long tape scrolls instead of stretching the instrument. */
+.printout-window {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+}
+
+.printout ol {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.printout li {
+  border-bottom: 1px dashed color-mix(in srgb, var(--ink) 35%, var(--paper));
+}
+
+.print-line {
+  width: 100%;
+  padding: 7px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.print-line:hover { background: var(--deck); }
+.print-line:focus-visible { outline-offset: -3px; }
+.print-reject,
+.print-backtrack { color: var(--paper-alert); }
+.print-line[aria-current] { background: var(--ink); color: var(--paper); font-weight: 700; }
+
+.printout .print-next {
+  padding: 9px 4px;
+  color: var(--ink-muted);
+  border-bottom: 0;
+}
+
+@media (max-width: 1040px) {
+  .instrument { grid-template-columns: minmax(0, 1fr); }
+  .printout-window { flex: none; height: 200px; }
+}
+
+@media (max-width: 760px) {
+  .screen { padding: 10px 12px 6px; border-width: 8px; }
+  .screen-view { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .board { max-width: 216px; }
+  /* Keep tree nodes tappable on phones: scroll sideways instead of shrinking. */
+  .tree { min-width: 540px; }
+  .screen-message { min-height: 100px; }
+  .screen-readout { font-size: 18px; }
+  .controls { justify-content: center; }
+}

@@ -1,0 +1,21 @@
+.footer {
+  border-top: 2px solid var(--chassis-deep);
+  color: var(--chassis-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 28px;
+}
+
+.footer strong {
+  color: var(--chassis-text);
+}
+
+.footer nav {
+  display: flex;
+  gap: 22px;
+}

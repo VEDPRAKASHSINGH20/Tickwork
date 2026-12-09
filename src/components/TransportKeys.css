@@ -1,0 +1,30 @@
+.transport {
+  display: flex;
+  gap: 14px;
+}
+
+.transport .key {
+  min-height: 62px;
+  min-width: 124px;
+}
+
+.transport .transport-run {
+  min-width: 168px;
+  font-size: 21px;
+}
+
+@media (max-width: 520px) {
+  .transport {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .transport .key,
+  .transport .transport-run {
+    flex: 1;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 16px;
+    gap: 4px;
+  }
+}

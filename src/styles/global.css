@@ -1,0 +1,135 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--chassis);
+  color: var(--chassis-text);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--page-width));
+  margin-inline: auto;
+}
+
+/* A physical key: it sits on a hard shadow and travels down when pressed. */
+.key {
+  --travel: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  margin-bottom: var(--travel);
+  border: 0;
+  border-radius: 6px;
+  background: var(--key);
+  color: var(--key-ink);
+  box-shadow: 0 var(--travel) 0 var(--key-shadow);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.07s, box-shadow 0.07s;
+}
+
+.key:active:not(:disabled) {
+  transform: translateY(var(--travel));
+  box-shadow: 0 0 0 var(--key-shadow);
+}
+
+.key:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.key:disabled {
+  color: color-mix(in srgb, var(--key-ink) 45%, var(--key));
+}
+
+.key-orange {
+  background: var(--orange);
+  color: var(--orange-ink);
+}
+
+/* The cream work surface used for the section instruments. */
+.deck {
+  background: var(--deck);
+  color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  z-index: 10;
+  padding: 8px 14px;
+  background: var(--orange);
+  color: var(--orange-ink);
+  border: 0;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
